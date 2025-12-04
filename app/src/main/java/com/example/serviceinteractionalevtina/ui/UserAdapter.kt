@@ -1,4 +1,4 @@
-package com.example.serviceinteractionalevtina
+package com.example.serviceinteractionalevtina.ui
 
 import android.view.LayoutInflater
 import android.view.View
@@ -7,6 +7,8 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.example.serviceinteractionalevtina.data.User
+import com.example.serviceinteractionalevtina.R
 
 class UserAdapter(private val users: List<User>) :
     RecyclerView.Adapter<UserAdapter.UserViewHolder>() {
@@ -25,8 +27,10 @@ class UserAdapter(private val users: List<User>) :
 
     override fun onBindViewHolder(holder: UserViewHolder, position: Int) {
         val user = users[position]
+
         holder.login.text = user.login
         holder.url.text = user.html_url
+
         Glide.with(holder.avatar.context)
             .load(user.avatar_url)
             .circleCrop()
